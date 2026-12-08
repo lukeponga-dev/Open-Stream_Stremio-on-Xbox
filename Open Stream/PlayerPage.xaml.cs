@@ -97,7 +97,7 @@ public sealed partial class PlayerPage : Page
         LoadingIndicator.Visibility = Visibility.Visible;
         SetLoadingStage(pending is not null
             ? $"Connecting to {pending.Stream.Provider}… Preparing your stream"
-            : $"Loading Â· {_request!.Source}");
+            : $"Loading \u00B7 {_request!.Source}");
         Player.MediaPlayer.MediaOpened += MediaOpened;
         Player.MediaPlayer.MediaFailed += MediaFailed;
         Player.MediaPlayer.MediaEnded += MediaEnded;
@@ -121,7 +121,7 @@ public sealed partial class PlayerPage : Page
                 deadline.Token.ThrowIfCancellationRequested();
                 _request = new PlaybackRequest(uri, pending.Title, pending.Stream.Provider, pending.Item, pending.VideoId);
             }
-            SetLoadingStage($"Opening video Â· {_request!.Source}");
+            SetLoadingStage($"Opening video \u00B7 {_request!.Source}");
             if (pending is not null)
             using (var probeTimeout = CancellationTokenSource.CreateLinkedTokenSource(deadline.Token))
             {
@@ -232,7 +232,7 @@ public sealed partial class PlayerPage : Page
                 Player.MediaPlayer.IsMuted = false;
                 Player.MediaPlayer.Volume = 1;
                 Player.MediaPlayer.Play();
-                StatusText.Text = $"Playing Â· opened in {elapsed} ms Â· {_request?.Source}";
+                StatusText.Text = $"Playing \u00B7 opened in {elapsed} ms \u00B7 {_request?.Source}";
                 HideOverlaySoon();
             });
         }
@@ -578,7 +578,7 @@ public sealed partial class PlayerPage : Page
                 {
                     Player.MediaPlayer.PlaybackSession.PlaybackRate = rate;
                     BuildPlaybackOptionButtons();
-                    StatusText.Text = $"Playback speed Â· {rate:0.##}x";
+                    StatusText.Text = $"Playback speed \u00B7 {rate:0.##}x";
                 }
                 catch (Exception exception)
                 {
@@ -733,7 +733,7 @@ public sealed partial class PlayerPage : Page
         player.Volume = Math.Clamp(player.Volume + delta, 0, 1);
         UpdateMuteButton();
         var percent = (int)Math.Round(player.Volume * 100);
-        ShowPlayerMessage($"Volume Â· {percent}%", hideAutomatically: true);
+        ShowPlayerMessage($"Volume \u00B7 {percent}%", hideAutomatically: true);
     }
 
     /// <summary>
@@ -820,7 +820,7 @@ public sealed partial class PlayerPage : Page
     {
         _loadingStage = stage;
         _loadingStartedAt = DateTimeOffset.UtcNow;
-        StatusText.Text = stage + " Â· 0s";
+        StatusText.Text = stage + " \u00B7 0s";
         _loadingTimer.Start();
     }
 
@@ -841,6 +841,6 @@ public sealed partial class PlayerPage : Page
             return;
         }
         var seconds = Math.Max(0, (int)(DateTimeOffset.UtcNow - _loadingStartedAt).TotalSeconds);
-        StatusText.Text = $"{_loadingStage} Â· {seconds}s";
+        StatusText.Text = $"{_loadingStage} \u00B7 {seconds}s";
     }
 }

@@ -76,7 +76,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                     <FontIcon Glyph="&#xE8B7;" FontSize="25" Foreground="#00B4FF" />
-                    <TextBlock Text="Watch Stream" Foreground="White" FontSize="23"
+                    <TextBlock Text="Open Stream" Foreground="White" FontSize="23"
                                FontWeight="Bold" VerticalAlignment="Center" />
                 </StackPanel>
                 <TextBlock x:Name="BreadcrumbText" Grid.Column="1" Text="Discover  &gt;  Details"
