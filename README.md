@@ -20,7 +20,7 @@ Open Stream is a native media discovery and playback application for Windows and
 Open Stream connects to your existing Stremio account. You can sign in using your Stremio account credentials directly within the app, without creating a separate Open Stream account.
 
 1. Open Open Stream on Windows or Xbox.
-2. Navigate to Profile and sign in with your Stremio account.
+2. Navigate to Profile and sign in with your Stremio account. If you are new, select **Sign up for Stremio** to create an account on the official registration website, then return to Open Stream to sign in.
 3. Synchronise your Stremio add-ons to discover content and available streams from your configured providers.
 
 Open Stream attempts to restore your saved account session when the app starts. You can also manually synchronise add-ons from the app.

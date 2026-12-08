@@ -1260,6 +1260,21 @@ namespace Open_Stream
         /// <summary>
         /// Sign in with facebook.
         /// </summary>
+        private async void SignUpForStremio(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (await Launcher.LaunchUriAsync(new Uri("https://www.stremio.com/register")))
+                    SetAccountStatus("Create your account in the browser, then return here to sign in.", AccountStatus.Neutral);
+                else
+                    SetAccountStatus("Open stremio.com/register on another device, then sign in here.", AccountStatus.Neutral);
+            }
+            catch (Exception)
+            {
+                SetAccountStatus("Open stremio.com/register on another device, then sign in here.", AccountStatus.Neutral);
+            }
+        }
+
         private async void SignInWithFacebook(object sender, RoutedEventArgs e)
         {
             if (_isSyncing) return;

@@ -591,7 +591,6 @@
                         <StackPanel HorizontalAlignment="Stretch" Spacing="18">
                             <StackPanel x:Name="SignedOutAccountContent" Spacing="18">
                                 <TextBlock Text="OpenStream TV is an independent application. It is not affiliated with or endorsed by Stremio. Stremio account and add-on compatibility is provided through third-party services." FontSize="15" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
-                                <TextBlock Text="OpenStream TV is an independent application. It is not affiliated with or endorsed by Stremio. Stremio account and add-on compatibility is provided through third-party services." FontSize="15" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
                                 <TextBlock Text="Connect directly to Stremio at api.strem.io. Your password is sent only to Stremio for login; the returned session key is stored in Windows Credential Locker and verified when the app starts."
                                        FontSize="20" TextWrapping="Wrap" />
                                 <Button Content="Continue with Facebook" Style="{StaticResource PrimaryButtonStyle}"
@@ -603,6 +602,8 @@
                                 <PasswordBox x:Name="AccountPasswordBox" Header="Password" />
                                 <Button Content="Sign in and sync" Style="{StaticResource PrimaryButtonStyle}"
                                     Width="240" Click="SignInAndSync" />
+                                <TextBlock Text="New to Stremio?" FontSize="16" />
+                                <Button Content="Sign up for Stremio" Style="{StaticResource PrimaryButtonStyle}" Width="240" Click="SignUpForStremio" />
                             </StackPanel>
                             <StackPanel x:Name="SignedInProfileContent" Visibility="Collapsed" Spacing="18">
                                 <TextBlock Text="Your Stremio profile" FontSize="26" FontWeight="SemiBold" />
