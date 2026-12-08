@@ -8,7 +8,7 @@
 
   <Identity
     Name="pongadev.OpenStream"
-    Publisher="CN=lukeg"
+    Publisher="CN=72F532F7-EE7F-4B17-8DC0-38902DFF476C"
     Version="1.0.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="5c6ec01b-5510-44e9-b711-3259c3bf9d52" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
