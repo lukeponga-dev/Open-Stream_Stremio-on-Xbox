@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="Open_Stream.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -26,8 +26,8 @@
             </ItemsPanelTemplate>
             <Style x:Key="ContinueWatchingItemStyle" TargetType="GridViewItem">
                 <Setter Property="UseSystemFocusVisuals" Value="True" />
-                <Setter Property="FocusVisualPrimaryBrush" Value="#00AFFF" />
-                <Setter Property="FocusVisualSecondaryBrush" Value="#00AFFF" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="#00B4FF" />
+                <Setter Property="FocusVisualSecondaryBrush" Value="#00B4FF" />
                 <Setter Property="FocusVisualPrimaryThickness" Value="3" />
                 <Setter Property="FocusVisualSecondaryThickness" Value="2" />
                 <Setter Property="Padding" Value="0" />
@@ -47,7 +47,7 @@
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
                             <TextBlock Text="{x:Bind Name}" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxLines="1" />
                             <TextBlock Text="{x:Bind WatchProgress.RemainingText}" FontSize="15" Foreground="{StaticResource MutedTextBrush}" />
-                            <ProgressBar Height="7" Minimum="0" Maximum="100" Value="{x:Bind WatchProgress.Percent}" Foreground="#00AFFF" Background="#667080" />
+                            <ProgressBar Height="7" Minimum="0" Maximum="100" Value="{x:Bind WatchProgress.Percent}" Foreground="#00B4FF" Background="#667080" />
                             <TextBlock Text="Resume watching" FontSize="14" Foreground="{StaticResource AccentTextBrush}" />
                         </StackPanel>
                     </Grid>
@@ -68,7 +68,7 @@
                 <Setter Property="Foreground" Value="#F4F7FB" />
                 <Setter Property="UseSystemFocusVisuals" Value="True" />
                 <Setter Property="FocusVisualPrimaryBrush" Value="White" />
-                <Setter Property="FocusVisualSecondaryBrush" Value="#00AFFF" />
+                <Setter Property="FocusVisualSecondaryBrush" Value="#00B4FF" />
                 <Setter Property="FocusVisualPrimaryThickness" Value="4" />
                 <Setter Property="FocusVisualSecondaryThickness" Value="3" />
             </Style>
@@ -166,7 +166,7 @@
                                                     <Button x:Name="FeaturedDetailsButton" Content="More info" Style="{StaticResource HeaderButtonStyle}" Width="160" Click="OpenFeaturedItem" />
                                                 </StackPanel>
                                             </StackPanel>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,18" Spacing="12">
+                                            <StackPanel x:Name="FeaturedIndicators" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,18" Spacing="12">
                                                 <Ellipse Width="10" Height="10" Fill="#F5F8FC" />
                                                 <Ellipse Width="10" Height="10" Fill="#708092" />
                                                 <Ellipse Width="10" Height="10" Fill="#708092" />
@@ -673,39 +673,39 @@
                         </ListView>
                     </Grid>
                 </Grid>
-                <Border Grid.Row="2" Background="#E60A1119" BorderBrush="#263648" BorderThickness="0,1,0,0" Padding="4,10" Margin="-50,0,-45,-16">
+                <Border x:Name="BottomControllerBar" Grid.Row="2" Background="#E60A1119" BorderBrush="#263648" BorderThickness="0,1,0,0" Padding="4,10" Margin="0,12,0,0">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" MaxWidth="360" />
                         </Grid.ColumnDefinitions>
-                        <StackPanel Orientation="Horizontal" Spacing="30" VerticalAlignment="Center" Margin="14,0">
-                            <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
-                                <Border Width="30" Height="30" CornerRadius="15" BorderBrush="#35E66D" BorderThickness="2">
-                                    <TextBlock Text="A" Foreground="#35E66D" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center" Margin="0">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border Width="24" Height="24" CornerRadius="12" BorderBrush="#35E66D" BorderThickness="2">
+                                    <TextBlock Text="A" Foreground="#35E66D" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <TextBlock Text="Select" FontSize="16" VerticalAlignment="Center" />
+                                <TextBlock Text="Select" FontSize="14" VerticalAlignment="Center" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
-                                <Border Width="30" Height="30" CornerRadius="15" BorderBrush="#FF4545" BorderThickness="2">
-                                    <TextBlock Text="B" Foreground="#FF4545" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border Width="24" Height="24" CornerRadius="12" BorderBrush="#FF4545" BorderThickness="2">
+                                    <TextBlock Text="B" Foreground="#FF4545" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <TextBlock Text="Back" FontSize="16" VerticalAlignment="Center" />
+                                <TextBlock Text="Back" FontSize="14" VerticalAlignment="Center" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
-                                <Border Width="30" Height="30" CornerRadius="15" BorderBrush="#FFD12A" BorderThickness="2">
-                                    <TextBlock Text="Y" Foreground="#FFD12A" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border Width="24" Height="24" CornerRadius="12" BorderBrush="#FFD12A" BorderThickness="2">
+                                    <TextBlock Text="Y" Foreground="#FFD12A" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <TextBlock Text="More Options" FontSize="16" VerticalAlignment="Center" />
+                                <TextBlock Text="Search" FontSize="14" VerticalAlignment="Center" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
-                                <Border Width="30" Height="30" CornerRadius="15" BorderBrush="#258CFF" BorderThickness="2">
-                                    <TextBlock Text="X" Foreground="#258CFF" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border Width="24" Height="24" CornerRadius="12" BorderBrush="#258CFF" BorderThickness="2">
+                                    <TextBlock Text="X" Foreground="#258CFF" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <TextBlock Text="View Details" FontSize="16" VerticalAlignment="Center" />
+                                <TextBlock Text="View Details" FontSize="14" VerticalAlignment="Center" />
                             </StackPanel>
                         </StackPanel>
-                        <TextBlock Grid.Column="1" Text="All Your Streams. One Place." Foreground="#A8B8CB" FontSize="16" VerticalAlignment="Center" Margin="0,0,16,0" />
+                        <TextBlock Grid.Column="1" Text="All Your Streams. One Place." Foreground="#CBD5E1" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="24,0,0,0" TextTrimming="CharacterEllipsis" MaxLines="1" />
                     </Grid>
                 </Border>
             </Grid>

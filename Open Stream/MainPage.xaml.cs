@@ -32,7 +32,60 @@ namespace Open_Stream
         private CancellationTokenSource? _posterRequest;
         private CancellationTokenSource? _voiceRequest;
         private PosterCard? _focusedCard;
-        private MetaItem? _featuredItem;
+        private MetaItem? _featuredItem; 
+        private readonly DispatcherTimer _featuredTimer = new() { Interval = TimeSpan.FromSeconds(8) };
+        private readonly List<MetaItem> _featuredItems = new();
+        private int _featuredIndex;
+        private bool _featuredActive;
+
+        private void AddFeaturedItems(IEnumerable<MetaItem> items)
+        {
+            foreach (var item in items.Where(i => !string.IsNullOrWhiteSpace(i.Background)).Take(4))
+                if (!_featuredItems.Any(i => i.Id == item.Id && i.Type == item.Type))
+                    _featuredItems.Add(item);
+            if (_featuredItems.Count == 0 && items.FirstOrDefault() is MetaItem fallback)
+                _featuredItems.Add(fallback);
+            if (_featuredItem is null && _featuredItems.Count > 0)
+                ShowFeatured(0, false);
+        }
+
+        private void RotateFeatured(object sender, object e)
+        {
+            if (!_featuredActive || _featuredItems.Count < 2 || HomeShelves.Visibility != Visibility.Visible)
+                return;
+            for (var element = FocusManager.GetFocusedElement() as DependencyObject; element != null; element = VisualTreeHelper.GetParent(element))
+                if (ReferenceEquals(element, FeaturedHero)) return;
+            for (DependencyObject element = HomeShelves; element != null; element = VisualTreeHelper.GetParent(element))
+                if (element is UIElement ui && ui.Visibility != Visibility.Visible) return;
+            ShowFeatured((_featuredIndex + 1) % _featuredItems.Count, true);
+        }
+
+        private void ShowFeatured(int index, bool animate)
+        {
+            _featuredIndex = index;
+            var featured = _featuredItems[index];
+            _featuredItem = featured;
+            FeaturedTitleText.Text = featured.Name;
+            FeaturedMetadataText.Text = string.Join("  |  ", new[] { featured.ReleaseInfo, featured.Type == "series" ? "Series" : "Movie", string.IsNullOrWhiteSpace(featured.ImdbRating) ? null : "Rating " + featured.ImdbRating }.Where(value => !string.IsNullOrWhiteSpace(value)));
+            FeaturedDescriptionText.Text = string.IsNullOrWhiteSpace(featured.Description) ? "Explore more from your configured add-ons." : featured.Description;
+            FeaturedArtwork.Source = null;
+            if (Uri.TryCreate(featured.Background ?? featured.Poster, UriKind.Absolute, out var artworkUri) &&
+                (artworkUri.Scheme == Uri.UriSchemeHttp || artworkUri.Scheme == Uri.UriSchemeHttps))
+                FeaturedArtwork.Source = new BitmapImage(artworkUri) { DecodePixelWidth = 1600 };
+            FeaturedIndicators.Children.Clear();
+            for (int i = 0; i < _featuredItems.Count; i++)
+                FeaturedIndicators.Children.Add(new Windows.UI.Xaml.Shapes.Ellipse { Width = 10, Height = 10, Fill = new SolidColorBrush(i == index ? Windows.UI.Colors.White : Windows.UI.Colors.SlateGray) });
+            if (animate)
+            {
+                var fade = new Windows.UI.Xaml.Media.Animation.DoubleAnimation { From = 0.25, To = 0.96, Duration = new Duration(TimeSpan.FromMilliseconds(350)), EnableDependentAnimation = true };
+                Windows.UI.Xaml.Media.Animation.Storyboard.SetTarget(fade, FeaturedArtwork);
+                Windows.UI.Xaml.Media.Animation.Storyboard.SetTargetProperty(fade, "Opacity");
+                var storyboard = new Windows.UI.Xaml.Media.Animation.Storyboard();
+                storyboard.Children.Add(fade);
+                storyboard.Begin();
+            }
+        }
+
         private readonly BoundedCache<string, MetaItem> _metadataCache = new(100, TimeSpan.FromMinutes(30));
         private bool _startupCompleted;
         private Button? _firstKeyboardKey;
@@ -86,6 +139,8 @@ namespace Open_Stream
                 _memoryTimer.Tick += (_, _) => UpdateMemory();
                 NavigationCacheMode = NavigationCacheMode.Required;
                 Loaded += PageLoaded;
+                _featuredTimer.Tick += RotateFeatured;
+                Unloaded += (_, _) => { _featuredActive = false; _featuredTimer.Stop(); };
             }
             catch (Exception ex)
             {
@@ -100,6 +155,7 @@ namespace Open_Stream
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
+            _featuredActive = true; _featuredTimer.Start();
             RefreshContinueWatching();
             // Returning from Details/Player should restore the last content position.
             // If that virtualized control has been recycled, fall back to the Home tab
@@ -122,6 +178,7 @@ namespace Open_Stream
             _serverRequest?.Cancel();
             _posterRequest?.Cancel();
             _voiceRequest?.Cancel();
+            _featuredActive = false; _featuredTimer.Stop();
             base.OnNavigatedFrom(e);
         }
 
@@ -203,21 +260,7 @@ namespace Open_Stream
                             ReplaceItems(SeriesGrid, items.Take(12).ToList());
                             PopularSeriesShelf.Visibility = SeriesGrid.Items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
                         }
-                        if (type == "movie" || _featuredItem is null)
-                        {
-                            var featured = items.FirstOrDefault(item => !string.IsNullOrWhiteSpace(item.Background)) ?? items.FirstOrDefault();
-                            if (featured is not null)
-                            {
-                                _featuredItem = featured;
-                                FeaturedTitleText.Text = featured.Name;
-                                FeaturedMetadataText.Text = string.Join("  |  ", new[] { featured.ReleaseInfo, featured.Type == "series" ? "Series" : "Movie", string.IsNullOrWhiteSpace(featured.ImdbRating) ? null : "Rating " + featured.ImdbRating }.Where(value => !string.IsNullOrWhiteSpace(value)));
-                                FeaturedDescriptionText.Text = string.IsNullOrWhiteSpace(featured.Description) ? "Explore more from your configured add-ons." : featured.Description;
-                                FeaturedArtwork.Source = null;
-                                if (Uri.TryCreate(featured.Background ?? featured.Poster, UriKind.Absolute, out var artworkUri) &&
-                                    (artworkUri.Scheme == Uri.UriSchemeHttp || artworkUri.Scheme == Uri.UriSchemeHttps))
-                                    FeaturedArtwork.Source = new BitmapImage(artworkUri) { DecodePixelWidth = 1600 };
-                            }
-                        }
+                        AddFeaturedItems(items);
                         UpdateHomeGridColumns(ContentSurface.ActualWidth);
                         if (items.Count > 0)
                         {
@@ -289,16 +332,8 @@ namespace Open_Stream
         private void MainPageKeyDown(object sender, KeyRoutedEventArgs e)
         {
             if (e.Key != VirtualKey.GamepadY) return;
-            if (AddonsPanel.Visibility == Visibility.Visible)
-            {
-                if (AddonUrlsBox.FocusState != FocusState.Unfocused) return;
-                e.Handled = true;
-                AddProviderButton.Focus(FocusState.Programmatic);
-                return;
-            }
             e.Handled = true;
-            if (DiscoverPanel.Visibility != Visibility.Visible)
-                ShowDiscover(this, new RoutedEventArgs());
+            OpenSection("Search");
             SearchBox.Focus(FocusState.Programmatic);
         }
 

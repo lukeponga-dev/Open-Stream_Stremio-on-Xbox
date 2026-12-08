@@ -1,4 +1,4 @@
-﻿# Open Stream
+# Open Stream
 
 **Entertainment, built for the big screen.**
 
@@ -11,9 +11,21 @@ Open Stream is a native media discovery and playback application for Windows and
 - Discover available streams from configured compatible add-ons.
 - Progressive provider results with duplicate filtering and stream quality information.
 - Native media playback, watch progress and Continue Watching.
-- Personal library and compatible account synchronisation.
+- Sign in with your existing Stremio account and synchronise your configured add-ons.
 - Xbox-friendly focus navigation and horizontal content rails.
 - Playback server configuration and in-app diagnostics.
+
+## Stremio account integration
+
+Open Stream connects to your existing Stremio account. You can sign in using your Stremio account credentials directly within the app, without creating a separate Open Stream account.
+
+1. Open Open Stream on Windows or Xbox.
+2. Navigate to Profile and sign in with your Stremio account.
+3. Synchronise your Stremio add-ons to discover content and available streams from your configured providers.
+
+Open Stream attempts to restore your saved account session when the app starts. You can also manually synchronise add-ons from the app.
+
+Open Stream is an independent media client and is not an official Stremio application.
 
 ## Technology
 
@@ -34,7 +46,7 @@ Open Stream is a native media discovery and playback application for Windows and
 3. Select Debug and x64.
 4. Restore dependencies and build the solution.
 5. Press F5 to deploy and debug locally.
-6. Configure compatible providers in the app before requesting streams.
+6. Sign in to your Stremio account to synchronise add-ons, or configure compatible providers manually before requesting streams.
 
 Use Visual Studio Developer PowerShell for command-line builds:
 

@@ -16,8 +16,8 @@
                 <TextBlock Text="CONTINUE" FontSize="10" FontWeight="Bold" CharacterSpacing="60" Foreground="#DCEBFA" />
             </Border>
             <Border x:Name="ProgressGlow" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Margin="8,0,8,1" Height="8" CornerRadius="5" Background="#5500AFFF" Opacity="0" IsHitTestVisible="False" />
-            <ProgressBar x:Name="WatchProgressBar" Visibility="Collapsed" VerticalAlignment="Bottom" Margin="10,0,10,3" Height="4" Minimum="0" Maximum="100" Foreground="#00AFFF" Background="#995B6878" />
-            <Border x:Name="FocusOutline" Margin="-5" CornerRadius="15" BorderBrush="#00AFFF" BorderThickness="5" Opacity="0" IsHitTestVisible="False" />
+            <ProgressBar x:Name="WatchProgressBar" Visibility="Collapsed" VerticalAlignment="Bottom" Margin="10,0,10,3" Height="4" Minimum="0" Maximum="100" Foreground="#00B4FF" Background="#995B6878" />
+            <Border x:Name="FocusOutline" Margin="-5" CornerRadius="15" BorderBrush="#00B4FF" BorderThickness="5" Opacity="0" IsHitTestVisible="False" />
         </Grid>
         <StackPanel x:Name="FocusDetails" Grid.Row="1" Spacing="2" Visibility="Collapsed">
             <TextBlock x:Name="MetadataText" FontSize="14" Foreground="{StaticResource MutedTextBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" />

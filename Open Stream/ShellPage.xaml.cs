@@ -38,6 +38,7 @@ namespace Open_Stream
             ContentFrame.Tag = this;
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
+
         }
 
         /// <summary>
@@ -108,6 +109,7 @@ namespace Open_Stream
             Rail.Width = 76;
         }
 
+
         /// <summary>
         /// Rail got focus.
         /// </summary>
@@ -127,6 +129,12 @@ namespace Open_Stream
         /// </summary>
         private void RailKeyDown(object sender, KeyRoutedEventArgs e)
         {
+            if (e.Key == VirtualKey.GamepadY && ContentFrame.Content is MainPage main)
+            {
+                e.Handled = true;
+                main.OpenSection("Search");
+                return;
+            }
             if (e.Key is VirtualKey.GamepadDPadRight or VirtualKey.Right)
             {
                 FocusContent();
